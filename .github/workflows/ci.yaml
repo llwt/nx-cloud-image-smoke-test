@@ -1,0 +1,46 @@
+name: CI - Smoke Test Images
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-node22:
+    name: Smoke Test - Node 22 Image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm nx-cloud start-ci-run --distribute-on="1 node22" --stop-agents-after=build
+      - run: pnpm nx run-many -t build,typecheck
+      - run: pnpm nx-cloud complete-ci-run
+
+  test-node24:
+    name: Smoke Test - Node 24 Image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm nx-cloud start-ci-run --distribute-on="1 node24" --stop-agents-after=build
+      - run: pnpm nx run-many -t build,typecheck
+      - run: pnpm nx-cloud complete-ci-run

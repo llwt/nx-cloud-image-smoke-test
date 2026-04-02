@@ -1,0 +1,30 @@
+launch-templates:
+  node22:
+    resource-class: 'docker_linux_amd64/medium'
+    image: 'ubuntu22.04-node22.22-v1'
+    init-steps:
+      - name: Checkout
+        uses: 'nrwl/nx-cloud-workflows/v5/workflow-steps/checkout/main.yaml'
+      - name: Install Node Modules
+        uses: 'nrwl/nx-cloud-workflows/v5/workflow-steps/install-node-modules/main.yaml'
+      - name: Verify Node Version
+        script: |
+          echo "--- Node version ---"
+          node -v
+          echo "--- Expected: v22.x ---"
+          node -v | grep -q "^v22\." && echo "PASS: Node 22 confirmed" || (echo "FAIL: Expected Node 22" && exit 1)
+
+  node24:
+    resource-class: 'docker_linux_amd64/medium'
+    image: 'ubuntu22.04-node24.14-v1'
+    init-steps:
+      - name: Checkout
+        uses: 'nrwl/nx-cloud-workflows/v5/workflow-steps/checkout/main.yaml'
+      - name: Install Node Modules
+        uses: 'nrwl/nx-cloud-workflows/v5/workflow-steps/install-node-modules/main.yaml'
+      - name: Verify Node Version
+        script: |
+          echo "--- Node version ---"
+          node -v
+          echo "--- Expected: v24.x ---"
+          node -v | grep -q "^v24\." && echo "PASS: Node 24 confirmed" || (echo "FAIL: Expected Node 24" && exit 1)
