@@ -24,7 +24,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm nx-cloud start-ci-run --distribute-on="1 node22" --stop-agents-after=build
+      - run: pnpm nx-cloud start-ci-run --distribute-on="3 node22" --stop-agents-after=build
       - run: pnpm nx run-many -t build,typecheck
       - run: pnpm nx-cloud complete-ci-run
 
@@ -41,6 +41,6 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm nx-cloud start-ci-run --distribute-on="1 node24" --stop-agents-after=build
+      - run: pnpm nx-cloud start-ci-run --distribute-on="3 node24" --stop-agents-after=build
       - run: pnpm nx run-many -t build,typecheck
       - run: pnpm nx-cloud complete-ci-run
